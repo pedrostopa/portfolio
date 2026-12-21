@@ -709,6 +709,21 @@ footer{background:var(--deep)}
 .ways .wa-t>span{font-family:"DM Sans",sans-serif}
 .ways .wa-t b{font-size:17px;overflow-wrap:normal;word-break:normal;hyphens:none}
 .ways .wa-t>span{font-size:14px;overflow-wrap:normal;word-break:normal;white-space:nowrap}
+
+/* WhatsApp flutuante */
+.wa-fab{position:fixed;right:24px;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:50;display:flex;align-items:center;height:60px;max-width:60px;border-radius:30px;background:#1a7f3c;color:#fff;overflow:hidden;box-shadow:0 10px 28px rgba(0,0,0,.32);transition:max-width .4s cubic-bezier(.2,.8,.2,1),background .2s;animation:fabPulse 2.6s ease-out infinite}
+.wa-fab.open{max-width:280px;animation:none}
+.wa-fab:hover{background:#166d33}
+@keyframes fabPulse{0%{box-shadow:0 10px 28px rgba(0,0,0,.32),0 0 0 0 rgba(26,127,60,.55)}70%,100%{box-shadow:0 10px 28px rgba(0,0,0,.32),0 0 0 16px rgba(26,127,60,0)}}
+.wa-fab-b{all:unset;box-sizing:border-box;flex:none;width:60px;height:60px;display:grid;place-items:center;cursor:pointer;border-radius:50%;transition:transform .3s}
+.wa-fab-b svg{width:32px;height:32px}
+.wa-fab-b:focus-visible,.wa-fab-go:focus-visible{outline:3px solid #fff;outline-offset:-5px}
+.wa-fab.open .wa-fab-b{transform:rotate(-12deg)}
+.wa-fab-go{flex:none;height:60px;display:flex;align-items:center;padding:0 24px 0 0;color:#fff;text-decoration:none;font:700 18px "DM Sans",sans-serif;white-space:nowrap;opacity:0;transition:opacity .25s .1s}
+.wa-fab.open .wa-fab-go{opacity:1}
+body[data-view=inicio] .wa-fab{display:none}
+@media(max-width:760px){.wa-fab{right:16px;bottom:calc(88px + env(safe-area-inset-bottom,0px));height:56px;max-width:56px}.wa-fab-b{width:56px;height:56px}.wa-fab-go{height:56px;font-size:17px}.wa-fab.open{max-width:260px}}
+@media(prefers-reduced-motion:reduce){.wa-fab{animation:none}}
 </style>
 </head>
 <body>
@@ -1091,6 +1106,7 @@ portfólio</span></h2>
   </div>
   <div class="zv-bar"><div class="zv-thumbs" role="tablist" aria-label="Imagens do projeto"></div></div>
 </div>
+<div class="wa-fab" id="waFab"><button type="button" class="wa-fab-b" aria-expanded="false" aria-controls="waFabGo" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5l1.3-4.1A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 8.6c.3-.6.6-.6.9-.6h.6c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .5-.1.7l-.5.6c-.1.2-.1.4 0 .6.6 1 1.4 1.8 2.5 2.4.2.1.4.1.6-.1l.6-.6c.2-.2.4-.2.6-.1l1.6.7c.3.1.4.3.4.5v.6c0 .4-.2.7-.6.9-.6.3-1.3.4-2 .2-2.6-.8-4.6-2.8-5.4-5.4-.2-.6-.1-1.2.1-1.7z" fill="currentColor" stroke="none"/></svg></button><a class="wa-fab-go" id="waFabGo" href="https://wa.me/5582987286934" target="_blank" rel="noopener" tabindex="-1">Chamar agora!</a></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>
 {
@@ -1375,6 +1391,13 @@ portfólio</span></h2>
     addEventListener('resize',()=>{if(!zv.hidden){const k=z;z=1;tx=ty=0;measure();z=1;zoomAt(k,null,null,false)}});
   }
 
+  
+  /* WhatsApp flutuante: 1º toque expande, 2º abre a conversa */
+  {const f=document.getElementById('waFab'),b=f.querySelector('.wa-fab-b'),g=f.querySelector('.wa-fab-go');let t;
+   const set=o=>{f.classList.toggle('open',o);b.setAttribute('aria-expanded',o);g.tabIndex=o?0:-1;clearTimeout(t);if(o)t=setTimeout(()=>set(false),7000)};
+   b.addEventListener('click',e=>{e.stopPropagation();set(!f.classList.contains('open'))});
+   g.addEventListener('click',()=>setTimeout(()=>set(false),300));
+   document.addEventListener('click',e=>{if(!f.contains(e.target))set(false)});}
   const refresh=()=>new Promise(r=>setTimeout(r,700));
 
   {const nv=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0]||{}).type;if(location.hash&&nv!=='reload'&&nv!=='back_forward')history.replaceState(null,'',location.pathname+location.search)}route();fitBig();
