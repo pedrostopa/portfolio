@@ -691,7 +691,22 @@ footer{background:var(--deep)}
 .ways .wa-btn:hover .wa-go,.ways .mail-btn:hover .wa-go{transform:translateX(4px)}
 .ways .wa-btn:focus-visible,.ways .mail-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.ways .wa-btn .wa-ic::after{animation:none}}
-.ways .wa-ic,.ways .wa-go{color:#fff!important}
+.ways a.wa-btn{background:#1a7f3c!important;border-color:#1a7f3c!important;color:#fff!important}
+.ways a.wa-btn:hover{background:#166d33!important}
+.ways a.wa-btn .wa-t,.ways a.wa-btn .wa-t *{color:#fff!important}
+.ways a.wa-btn .wa-ic{background:#fff;color:#1a7f3c!important}
+.ways a.wa-btn .wa-ic::after{animation-name:waPulseW}
+@keyframes waPulseW{0%{box-shadow:0 0 0 0 rgba(255,255,255,.55)}70%,100%{box-shadow:0 0 0 14px rgba(255,255,255,0)}}
+.ways a.wa-btn .wa-go{background:rgba(255,255,255,.2);color:#fff!important}
+.ways a.mail-btn{background:#fff!important;border-color:#dadce0!important;color:#1f1f1f!important;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.ways a.mail-btn:hover{background:#f6f8fc!important}
+.ways a.mail-btn .wa-t b{color:#1f1f1f!important}
+.ways a.mail-btn .wa-t>span{color:#5f6368!important;white-space:normal}
+.ways a.mail-btn .wa-ic{background:#f1f3f4}
+.ways a.mail-btn .wa-ic svg{width:24px;height:18px}
+.ways a.mail-btn .wa-go{background:#d93025;color:#fff!important}
+.ways .wa-t b{font-family:"DM Sans",sans-serif!important;font-weight:700;font-stretch:100%;letter-spacing:0;font-size:18px}
+.ways .wa-t>span{font-family:"DM Sans",sans-serif}
 .ways .wa-t b{font-size:17px;overflow-wrap:normal;word-break:normal;hyphens:none}
 .ways .wa-t>span{font-size:14px;overflow-wrap:normal;word-break:normal;white-space:nowrap}
 </style>
@@ -928,7 +943,7 @@ portfólio</span></h2>
     <h2 class="cbig"><span data-e="c4">VAMOS</span><span data-e="c5">CRIAR</span><span data-e="c6">JUNTOS?</span></h2>
     <div class="ways">
       <a class="pri wa-btn" href="https://wa.me/5582987286934" target="_blank" rel="noopener"><span class="wa-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5l1.3-4.1A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 8.6c.3-.6.6-.6.9-.6h.6c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .5-.1.7l-.5.6c-.1.2-.1.4 0 .6.6 1 1.4 1.8 2.5 2.4.2.1.4.1.6-.1l.6-.6c.2-.2.4-.2.6-.1l1.6.7c.3.1.4.3.4.5v.6c0 .4-.2.7-.6.9-.6.3-1.3.4-2 .2-2.6-.8-4.6-2.8-5.4-5.4-.2-.6-.1-1.2.1-1.7z" fill="currentColor" stroke="none"/></svg></span><span class="wa-t"><b data-e="e108">Chamar no WhatsApp</b><span>(82) 98728-6934</span></span><span class="wa-go" aria-hidden="true">→</span></a>
-        <a class="mail-btn" href="mailto:pedrostopa2018@gmail.com"><span class="wa-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg></span><span class="wa-t"><b data-e="e109">Enviar e-mail</b><span data-e="e110">pedrostopa2018@gmail.com</span></span><span class="wa-go" aria-hidden="true">→</span></a>
+        <a class="mail-btn" href="mailto:resolvestudiodesign@gmail.com"><span class="wa-ic" aria-hidden="true"><svg viewBox="52 42 88 66"><path fill="#4285f4" d="M58 108h14V74L52 59v43c0 3.32 2.69 6 6 6"/><path fill="#34a853" d="M120 108h14c3.32 0 6-2.69 6-6V59l-20 15"/><path fill="#fbbc04" d="M120 48v26l20-15v-8c0-7.42-8.47-11.65-14.4-7.2"/><path fill="#ea4335" d="M72 74V48l24 18 24-18v26L96 92"/><path fill="#c5221f" d="M52 51v8l20 15V48l-5.6-4.2c-5.94-4.45-14.4-.22-14.4 7.2"/></svg></span><span class="wa-t"><b data-e="e109">Enviar pelo Gmail</b><span data-e="e110">resolvestudiodesign<wbr>@gmail.com</span></span><span class="wa-go" aria-hidden="true">→</span></a>
     </div>
     <p class="cmeta"><span data-e="c7">DESIGN · VÍDEO · SOCIAL MEDIA</span><span data-e="c8">PORTFÓLIO 2026</span></p>
   </div>
@@ -1039,7 +1054,7 @@ portfólio</span></h2>
     <div>
       <div class="ways">
         <a class="pri wa-btn" href="https://wa.me/5582987286934" target="_blank" rel="noopener"><span class="wa-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5l1.3-4.1A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 8.6c.3-.6.6-.6.9-.6h.6c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .5-.1.7l-.5.6c-.1.2-.1.4 0 .6.6 1 1.4 1.8 2.5 2.4.2.1.4.1.6-.1l.6-.6c.2-.2.4-.2.6-.1l1.6.7c.3.1.4.3.4.5v.6c0 .4-.2.7-.6.9-.6.3-1.3.4-2 .2-2.6-.8-4.6-2.8-5.4-5.4-.2-.6-.1-1.2.1-1.7z" fill="currentColor" stroke="none"/></svg></span><span class="wa-t"><b data-e="e158">Chamar no WhatsApp</b><span>(82) 98728-6934</span></span><span class="wa-go" aria-hidden="true">→</span></a>
-        <a class="mail-btn" href="mailto:pedrostopa2018@gmail.com"><span class="wa-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg></span><span class="wa-t"><b data-e="e159">Enviar e-mail</b><span data-e="e160">pedrostopa2018@gmail.com</span></span><span class="wa-go" aria-hidden="true">→</span></a>
+        <a class="mail-btn" href="mailto:resolvestudiodesign@gmail.com"><span class="wa-ic" aria-hidden="true"><svg viewBox="52 42 88 66"><path fill="#4285f4" d="M58 108h14V74L52 59v43c0 3.32 2.69 6 6 6"/><path fill="#34a853" d="M120 108h14c3.32 0 6-2.69 6-6V59l-20 15"/><path fill="#fbbc04" d="M120 48v26l20-15v-8c0-7.42-8.47-11.65-14.4-7.2"/><path fill="#ea4335" d="M72 74V48l24 18 24-18v26L96 92"/><path fill="#c5221f" d="M52 51v8l20 15V48l-5.6-4.2c-5.94-4.45-14.4-.22-14.4 7.2"/></svg></span><span class="wa-t"><b data-e="e159">Enviar pelo Gmail</b><span data-e="e160">resolvestudiodesign<wbr>@gmail.com</span></span><span class="wa-go" aria-hidden="true">→</span></a>
       </div>
     </div>
   </div>
