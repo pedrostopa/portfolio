@@ -305,33 +305,29 @@
   /* ---------- Projetos: carrossel lateral guiado pelo scroll + detalhe ---------- */
   {const sec=document.getElementById('projetos');
    if(sec){
-    const pin=sec.querySelector('.hs-pin'),track=sec.querySelector('.hs-track'),head=sec.querySelector('.hs-head'),
-          cards=[...track.querySelectorAll('.proj')],cnt=sec.querySelector('.hs-count b'),n=cards.length;
-    let dist=0,top=72;
-    if(reduce)sec.classList.add('static');
+    const track=sec.querySelector('.hs-track'),head=sec.querySelector('.hs-head'),view=sec.querySelector('.hs-view'),
+          cards=[...track.querySelectorAll('.proj')],cnt=sec.querySelector('.hs-count b'),n=cards.length,
+          prev=sec.querySelector('.hs-prev'),next=sec.querySelector('.hs-next');
+    let step=0;
     const layout=()=>{
       if(sec.closest('.view').hidden)return;
-      const nav=sec.closest('.view').querySelector('nav');top=nav?nav.offsetHeight:0;
-      sec.style.setProperty('--hs-top',top+'px');
-      const hr=head.getBoundingClientRect(),cs=getComputedStyle(head),pl=parseFloat(cs.paddingLeft);
-      const pad=hr.left+pl,cw=hr.width-2*pl,mob=innerWidth<=760,gap=mob?16:24;
-      const vis=innerWidth-pad,w=Math.min(mob?(vis-gap)/1.3:(vis-2*gap)/2.5,640);
+      const hr=head.getBoundingClientRect(),pl=parseFloat(getComputedStyle(head).paddingLeft);
+      const pad=hr.left+pl,mob=innerWidth<=760,gap=mob?16:24,vis=innerWidth-pad;
+      const w=Math.min(mob?(vis-gap)/1.3:(vis-2*gap)/2.5,560);
       sec.style.setProperty('--hs-pad',pad+'px');sec.style.setProperty('--hs-gap',gap+'px');sec.style.setProperty('--hs-cw',w+'px');
-      if(reduce){sec.style.height='';return}
-      const last=cards[n-1];
-      dist=Math.max(0,pad+n*w+(n-1)*gap+pad-innerWidth);
-      sec.style.height=(pin.offsetHeight+dist)+'px';
-      move();
+      step=w+gap;upd();
     };
-    const move=()=>{
-      if(reduce||!dist)return;
-      const r=sec.getBoundingClientRect();
-      const p=Math.max(0,Math.min(1,(top-r.top)/dist));
-      track.style.transform=`translate3d(${(-p*dist).toFixed(1)}px,0,0)`;
-      sec.style.setProperty('--hs-p',p.toFixed(4));
-      const k=Math.min(n,1+Math.round(p*(n-1)));cnt.textContent=String(k).padStart(2,'0');
+    const idx=()=>Math.max(0,Math.min(n-1,Math.round(view.scrollLeft/(step||1))));
+    const upd=()=>{
+      const max=view.scrollWidth-view.clientWidth,i=idx();
+      cnt.textContent=String(i+1).padStart(2,'0');
+      prev.disabled=view.scrollLeft<=2;next.disabled=view.scrollLeft>=max-2;
+      if(next.disabled)cnt.textContent=String(n).padStart(2,'0');
+      sec.style.setProperty('--hs-p',(max>0?Math.max(.2,view.scrollLeft/max):1).toFixed(3));
     };
-    addEventListener('scroll',()=>requestAnimationFrame(move),{passive:true});
+    const go=d=>{view.scrollTo({left:Math.max(0,(idx()+d)*step),behavior:reduce?'auto':'smooth'})};
+    prev.addEventListener('click',()=>go(-1));next.addEventListener('click',()=>go(1));
+    view.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});
     addEventListener('resize',()=>requestAnimationFrame(layout));
     addEventListener('hashchange',()=>setTimeout(layout,80));
     setTimeout(layout,60);addEventListener('load',layout);
