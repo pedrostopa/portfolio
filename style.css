@@ -780,3 +780,30 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-tou
  .pv-in{grid-template-columns:minmax(0,1fr);gap:var(--s3);padding:var(--s2) var(--s2) calc(var(--s6) + env(safe-area-inset-bottom,0px))!important}
  .pv-in .mock{position:relative}
 }
+
+/* ---------- IA no processo ---------- */
+.ai{background:var(--deep);color:#fff}
+.ai .lead{color:#d6d6da;max-width:62ch}
+.ai h2{color:#fff}
+.ai-k{display:flex;align-items:center;gap:var(--s1);margin:0 0 var(--s2);font:800 13px Archivo,sans-serif;font-stretch:112%;letter-spacing:.04em;text-transform:uppercase;color:#ff8a6b}
+.ai-ic{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#d93009;color:#fff}
+.ai-ic svg{width:20px;height:20px}
+.ai-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3)}
+.ai-grid>div{background:#2a2a2d;border:1px solid #3a3a3e;border-radius:var(--r-lg);padding:var(--s4);transition:transform .25s,border-color .25s}
+.ai-grid>div:hover{transform:translateY(-4px);border-color:#d93009}
+.ai-n{display:block;font:900 clamp(40px,5vw,64px)/1 Archivo,sans-serif;font-stretch:125%;color:#c5d3d0;margin-bottom:var(--s2)}
+.ai-grid h3{color:#fff;margin-bottom:var(--s1)}
+.ai-grid p{color:#d6d6da}
+.ai-where{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s1);margin-top:var(--s4)}
+.ai-where span{border-radius:var(--r-pill);padding:var(--s1) var(--s2);font-size:var(--t-sm);line-height:1.2;background:#2e2e31;color:#fff}
+.ai-where .ai-lbl{background:none;padding-left:0;font-weight:700;color:#ff8a6b}
+.ai-note{margin-top:var(--s3);color:#c5d3d0;font-weight:500}
+@media(max-width:860px){.ai-grid{grid-template-columns:minmax(0,1fr)}}
+.a-ai{display:flex;gap:var(--s3);align-items:flex-start;margin-top:var(--s3);border-radius:var(--r-lg);padding:var(--s4);background:#111;color:#fff;border:1px solid #2a2a2a}
+.a-ai .ai-ic{background:var(--sun);color:#111;width:48px;height:48px}
+.a-ai .ai-ic svg{width:26px;height:26px}
+.a-ai h3{color:#fff;margin-bottom:var(--s1)}
+.a-ai p{color:#d6d6da}
+.a-ai .ai-where{margin-top:var(--s3)}
+.a-ai .ai-where span{background:#222;border:1px solid #333}
+@media(max-width:600px){.a-ai{flex-direction:column}}
