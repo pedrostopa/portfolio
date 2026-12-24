@@ -871,3 +871,32 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-tou
 .mock.mp img:nth-child(3){transform:rotate(6deg) translateX(-18%)}
 .pj-tab td{white-space:nowrap}
 @media(max-width:860px){.pj-tab{font-size:13px}.pj-tab th,.pj-tab td{padding:8px 4px}.pj-tab th:nth-child(2),.pj-tab td:nth-child(2){display:none}}
+
+/* ---------- Trabalhos nas abas das páginas de serviço ---------- */
+.wk+.wk{margin-top:var(--s6)}
+.wk-h{max-width:68ch;margin-bottom:var(--s3)}
+.wk-k{margin:0 0 var(--s1);font:800 13px Archivo,sans-serif;font-stretch:112%;letter-spacing:.06em;text-transform:uppercase;color:var(--red-t)}
+.wk-t{margin:0;font:900 clamp(26px,3.2vw,40px)/1.05 Archivo,sans-serif;font-stretch:118%;text-transform:uppercase}
+.wk-p{margin:var(--s2) 0 0;font-size:var(--t-md);line-height:1.55;opacity:.85}
+.wk-l{margin:var(--s2) 0 0}
+.wk-a{font-weight:700;color:var(--red-t)}
+.wk-g{display:grid;gap:var(--s2)}
+.wk-g figure{opacity:1!important;transform:none!important;margin:0;background:transparent}
+.wk-g img{width:100%;height:auto;display:block;border-radius:var(--r-md);cursor:zoom-in}
+.wk-g figcaption{margin-top:var(--s1);font-size:14px;line-height:1.35;opacity:.8}
+.wk-1{grid-template-columns:minmax(0,1fr)}
+.wk-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.wk-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.wk-5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.wk-feed{gap:4px;max-width:720px}
+.wk-feed img{border-radius:4px;aspect-ratio:3/4;object-fit:cover}
+.wk-st{margin-bottom:var(--s3)}
+.wk-2c{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:var(--s4);align-items:start}
+.wk-v video{width:100%;height:auto;display:block;border-radius:var(--r-md);background:#0b2a6b;aspect-ratio:9/16}
+@media(max-width:860px){
+ .wk-2,.wk-2c{grid-template-columns:minmax(0,1fr)}
+ .wk-3{gap:var(--s1)}
+ .wk-5{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s1)}
+ .wk-v{max-width:320px}
+ .wk+.wk{margin-top:var(--s5)}
+}
