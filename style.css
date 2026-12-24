@@ -796,3 +796,15 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-tou
 .a-ai .ai-where{margin-top:var(--s3)}
 .a-ai .ai-where span{background:#222;border:1px solid #333}
 @media(max-width:600px){.a-ai{flex-direction:column}}
+
+/* vídeo nos projetos (Transleal) */
+.mv{background:radial-gradient(120% 90% at 50% 40%,#1f3f8f,#0b1a44)}
+.mv video{position:absolute;top:12px;bottom:12px;left:50%;height:calc(100% - 24px)!important;width:auto!important;max-width:calc(100% - 24px);aspect-ratio:9/16;object-fit:contain!important;transform:translateX(-50%)!important;display:block;border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.35);background:#0b1a44}
+.mv .badge{position:absolute;top:12px;right:12px}
+.mv-play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(217,48,9,.92);color:#fff;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:transform .25s,opacity .25s;pointer-events:none}
+.mv-play svg{width:30px;height:30px;margin-left:3px}
+.hs .proj:hover .mv-play{transform:scale(1.08)}
+.mv.playing .mv-play{opacity:0}
+.pv-in .mv{aspect-ratio:auto;height:min(78vh,720px);padding:var(--s2)}
+.pv-in .mv-play{display:none}
+@media(max-width:860px){.pv-in .mv{height:min(70svh,620px)}}

@@ -332,6 +332,10 @@
     addEventListener('hashchange',()=>setTimeout(layout,80));
     setTimeout(layout,60);addEventListener('load',layout);
 
+    /* prévia do vídeo no card: toca sem som ao passar o mouse */
+    cards.forEach(c=>{const v=c.querySelector('.mv video');if(!v)return;
+      c.addEventListener('mouseenter',()=>{if(reduce)return;v.play().then(()=>v.parentElement.classList.add('playing')).catch(()=>{})});
+      c.addEventListener('mouseleave',()=>{v.pause();v.parentElement.classList.remove('playing')});});
     /* detalhe */
     const pv=document.getElementById('pv'),card=pv.querySelector('.pv-card'),inn=pv.querySelector('.pv-in'),x=pv.querySelector('.pv-x');
     let from=null,busyPv=false,lastFocus=null;
@@ -341,7 +345,7 @@
     const open=c=>{
       if(busyPv)return;busyPv=true;from=c;lastFocus=document.activeElement;
       inn.innerHTML='';[...c.children].forEach(ch=>inn.appendChild(ch.cloneNode(true)));
-      inn.querySelectorAll('[data-e]').forEach(e=>e.removeAttribute('data-e'));inn.querySelectorAll('img[loading]').forEach(i=>i.loading='eager');
+      inn.querySelectorAll('[data-e]').forEach(e=>e.removeAttribute('data-e'));inn.querySelectorAll('img[loading]').forEach(i=>i.loading='eager');inn.querySelectorAll('video').forEach(v=>{v.muted=false;v.loop=false;v.controls=true;v.preload='auto';v.currentTime=0;v.play().catch(()=>{v.muted=true;v.play().catch(()=>{})})});c.querySelectorAll('video').forEach(v=>v.pause());
       inn.setAttribute('aria-label',c.querySelector('h3')?.textContent||'Projeto');
       pv.hidden=false;document.documentElement.style.overflow='hidden';card.scrollTop=0;
       const a=c.getBoundingClientRect(),b=card.getBoundingClientRect();
@@ -352,6 +356,7 @@
     const close=()=>{
       if(busyPv||pv.hidden)return;busyPv=true;
       const c=from,a=c.getBoundingClientRect(),b=card.getBoundingClientRect();
+      inn.querySelectorAll('video').forEach(v=>v.pause());
       card.classList.add('anim');pv.classList.remove('on');flip(card,a,b);
       setTimeout(()=>{pv.hidden=true;card.classList.remove('anim');card.style.transform='';c.style.visibility='';
         document.documentElement.style.overflow='';busyPv=false;(lastFocus||c).focus?.({preventScroll:true})},reduce?0:500);
@@ -365,7 +370,7 @@
     pv.querySelector('.pv-bg').addEventListener('click',close);
     inn.addEventListener('click',e=>{const l=e.target.closest('a.pj-link');if(l){e.preventDefault();const h=l.getAttribute('href');close();setTimeout(()=>{location.hash=h},520)}});
     document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pv.hidden)close()});
-    addEventListener('hashchange',()=>{if(!pv.hidden){pv.hidden=true;pv.classList.remove('on');card.style.transform='';if(from)from.style.visibility='';document.documentElement.style.overflow='';busyPv=false}});
+    addEventListener('hashchange',()=>{if(!pv.hidden){inn.querySelectorAll('video').forEach(v=>v.pause());pv.hidden=true;pv.classList.remove('on');card.style.transform='';if(from)from.style.visibility='';document.documentElement.style.overflow='';busyPv=false}});
    }}
   const refresh=()=>new Promise(r=>setTimeout(r,700));
 
