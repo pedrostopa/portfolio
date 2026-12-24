@@ -808,3 +808,37 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-tou
 .pv-in .mv{aspect-ratio:auto;height:min(78vh,720px);padding:var(--s2)}
 .pv-in .mv-play{display:none}
 @media(max-width:860px){.pv-in .mv{height:min(70svh,620px)}}
+
+/* ---------- Estudo de caso King Esfiha (estilo apresentação) ---------- */
+.casc.ke{gap:var(--s3)}
+.ke-sec{max-width:68ch;padding-top:var(--s4)}
+.ke-k{margin:0 0 var(--s1);font:800 13px Archivo,sans-serif;font-stretch:112%;letter-spacing:.06em;text-transform:uppercase;color:#b00100}
+.ke-t{margin:0;font:900 clamp(26px,3.4vw,44px)/1 Archivo,sans-serif;font-stretch:118%;text-transform:uppercase;color:#1c1c1e}
+.ke-p{margin:var(--s2) 0 0;color:#4a4a4f;font-size:var(--t-md);line-height:1.55}
+.ke-row{display:grid;gap:var(--s2);align-items:start}
+.ke-2{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);align-items:stretch}
+.ke-2 figure{display:flex}
+.ke-2 img{object-fit:cover;height:100%!important}
+.ke-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ke-app{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
+.ke-appt p{margin:0;font-size:var(--t-lg);line-height:1.45;color:#1c1c1e;max-width:32ch}
+.ke-pal{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1fr;gap:var(--s1);min-height:220px}
+.ke-pal div{background:var(--c);color:var(--t);border-radius:var(--r-md);padding:var(--s3);display:flex;flex-direction:column;justify-content:flex-end;border:1px solid rgba(0,0,0,.06)}
+.ke-pal b{font:800 18px Montserrat,"DM Sans",sans-serif}
+.ke-pal span{font:500 14px Montserrat,"DM Sans",sans-serif;opacity:.9}
+.ke-type{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:var(--s2)}
+.ke-type>div{border-radius:var(--r-md);padding:var(--s4);display:flex;flex-direction:column;justify-content:space-between;gap:var(--s3)}
+.ke-ty1{background:#fc0000;color:#fff}
+.ke-ty1 img{width:100%;height:auto;display:block;cursor:default}
+.ke-ty2{background:#ffc947;color:#2c1e1e}
+.ke-type p{margin:0;font:500 15px Montserrat,"DM Sans",sans-serif}
+.ke-aa{font:900 clamp(64px,8vw,120px)/.9 Montserrat,sans-serif!important}
+.ke-abc{font:800 clamp(16px,1.6vw,22px)/1.3 Montserrat,sans-serif!important;letter-spacing:.04em}
+@media(max-width:860px){
+ .ke-2,.ke-app,.ke-type{grid-template-columns:minmax(0,1fr)}
+ .ke-3{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s1)}
+ .ke-pal{grid-template-columns:1fr 1fr;min-height:0}
+ .ke-pal div{min-height:96px;padding:var(--s2)}
+ .ke-pal div:first-child{grid-column:1/-1;min-height:128px}
+ .ke-sec{padding-top:var(--s3)}
+}
