@@ -901,3 +901,9 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-tou
  .wk+.wk{margin-top:var(--s5)}
 }
 .wk-v1{max-width:360px}
+.wk-sub+.wk-sub{margin-top:var(--s4)}
+.wk-st2{margin:0 0 var(--s2);font:700 16px "DM Sans",sans-serif;display:flex;gap:var(--s1);align-items:baseline}
+.wk-st2 span{font-weight:500;font-size:14px;opacity:.7}
+.wk-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.wk-2s{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:860px){.wk-4{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s1)}.wk-2s{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s1)}}
