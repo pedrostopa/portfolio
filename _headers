@@ -1,0 +1,24 @@
+# Cabeçalhos para Cloudflare Pages (equivalente ao netlify.toml)
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
+
+/obras/*
+  X-Robots-Tag: noindex, noimageindex
+  Cache-Control: public, max-age=604800
+
+/*.webp
+  X-Robots-Tag: noindex, noimageindex
+  Cache-Control: public, max-age=604800
+
+/README.md
+  X-Robots-Tag: noindex
+
+/netlify.toml
+  X-Robots-Tag: noindex
