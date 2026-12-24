@@ -842,3 +842,4 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-tou
  .ke-pal div:first-child{grid-column:1/-1;min-height:128px}
  .ke-sec{padding-top:var(--s3)}
 }
+.ke-cap{margin-top:var(--s1);font:500 14px "DM Sans",sans-serif;color:#4a4a4f}
