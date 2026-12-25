@@ -998,3 +998,8 @@ html:has(#administrativo:not([hidden])){scrollbar-color:#9fbf1f transparent}
 .a-prat-f figcaption{margin-top:var(--s1);font-size:14px;color:var(--soft2)}
 .a-link{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:2px}
 @media(max-width:860px){.a-prat{grid-template-columns:minmax(0,1fr);gap:var(--s3)}}
+.a-prat2{margin-top:var(--s6,64px);padding-top:var(--s5);border-top:1px solid var(--line2)}
+.a-pages{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s2)}
+.a-pages img{border:1px solid var(--line2);border-radius:6px;background:#fff}
+.a-prat-c{margin-top:var(--s1);font-size:14px;color:var(--soft2)}
+@media(max-width:860px){.a-pages{grid-template-columns:repeat(2,minmax(0,1fr))}}
