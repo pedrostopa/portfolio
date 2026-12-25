@@ -933,3 +933,4 @@ html:has(#administrativo:not([hidden])){scrollbar-color:#9fbf1f transparent}
 .foot-mark{margin:var(--s3) 0 0;min-width:0;max-width:100%;text-align:center;font:900 clamp(28px,calc((100vw - 64px)/9.6),136px)/.85 Archivo,sans-serif;font-stretch:125%;letter-spacing:-.02em;color:#e5340b;white-space:nowrap;overflow:hidden;user-select:none}
 #administrativo .foot-mark{color:var(--sun)}
 @media(prefers-reduced-motion:reduce){nav:not(.tabbar){transition:none}.btn:hover{transform:none}}
+.ways a.mail-btn .em-u,.ways a.mail-btn .em-d,.ways a.mail-btn .wa-t>span *{color:#5f6368!important}
