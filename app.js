@@ -372,6 +372,17 @@
     addEventListener('keydown',e=>{const z=document.getElementById('zv');e.zvOpen=!!z&&!z.hidden},true);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pv.hidden&&!e.zvOpen)close()});
     addEventListener('hashchange',()=>{if(!pv.hidden){inn.querySelectorAll('video').forEach(v=>v.pause());pv.hidden=true;pv.classList.remove('on');card.style.transform='';if(from)from.style.visibility='';document.documentElement.style.overflow='';busyPv=false}});
    }}
+
+  /* navbar some ao descer e volta ao subir; logo volta ao topo */
+  {let ly=scrollY,nr=0;const de=document.documentElement;
+   addEventListener('scroll',()=>{if(nr)return;nr=requestAnimationFrame(()=>{nr=0;const y=scrollY;
+     if(y<96||de.style.overflow==='hidden'){de.classList.remove('nav-up')}
+     else if(y>ly+8){de.classList.add('nav-up')}else if(y<ly-8){de.classList.remove('nav-up')}
+     de.classList.toggle('nav-shadow',y>8);ly=y})},{passive:true});
+   addEventListener('hashchange',()=>de.classList.remove('nav-up'));
+   document.addEventListener('focusin',e=>{if(e.target.closest?.('nav'))de.classList.remove('nav-up')});
+   document.addEventListener('click',e=>{const a=e.target.closest?.('a.logo');if(!a)return;const h=a.getAttribute('href');
+     if(h===location.hash||(h==='#topo'&&location.hash==='#criativo')||(h==='#a-topo'&&location.hash==='#administrativo')){e.preventDefault();scrollTo({top:0,behavior:reduce?'auto':'smooth'})}});}
   const refresh=()=>new Promise(r=>setTimeout(r,700));
 
   {const nv=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0]||{}).type;if(location.hash&&nv!=='reload'&&nv!=='back_forward')history.replaceState(null,'',location.pathname+location.search)}route();fitBig();

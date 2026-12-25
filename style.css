@@ -907,3 +907,29 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-tou
 .wk-4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .wk-2s{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:860px){.wk-4{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s1)}.wk-2s{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s1)}}
+
+/* ---------- Acabamento (checklist de detalhes, 25/12) ---------- */
+/* navbar some ao descer e volta ao subir */
+nav:not(.tabbar){transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+html.nav-up nav:not(.tabbar){transform:translateY(-100%)}
+html.nav-shadow nav:not(.tabbar){box-shadow:0 6px 20px rgba(0,0,0,.12)}
+/* barra de rolagem fina na paleta */
+html{scrollbar-width:thin;scrollbar-color:#d93009 transparent}
+html:has(#administrativo:not([hidden])){scrollbar-color:#9fbf1f transparent}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:#d93009;border-radius:99px;border:3px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background-color:#a82405}
+/* hover dinâmico nos botões */
+@media (hover:hover){
+ .btn{transition:background .2s,border-color .2s,color .2s,transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+ .btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(0,0,0,.18)}
+ .btn:active{transform:translateY(0);box-shadow:0 4px 10px rgba(0,0,0,.15)}
+ .btn.pri{position:relative;overflow:hidden;isolation:isolate}
+ .btn.pri::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);transition:transform .6s}
+ .btn.pri:hover::after{transform:translateX(120%)}
+}
+/* rodapé com assinatura grande */
+.foot-mark{margin:var(--s3) 0 0;min-width:0;max-width:100%;text-align:center;font:900 clamp(28px,calc((100vw - 64px)/9.6),136px)/.85 Archivo,sans-serif;font-stretch:125%;letter-spacing:-.02em;color:#e5340b;white-space:nowrap;overflow:hidden;user-select:none}
+#administrativo .foot-mark{color:var(--sun)}
+@media(prefers-reduced-motion:reduce){nav:not(.tabbar){transition:none}.btn:hover{transform:none}}
