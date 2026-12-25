@@ -961,3 +961,4 @@ html:has(#administrativo:not([hidden])){scrollbar-color:#9fbf1f transparent}
 .mock.mq{background:#1f56a5}
 .mock.mq img{aspect-ratio:1/1;width:36%}
 .mock.mq img:nth-child(2){width:42%}
+.wk-feed.wk-sq img{aspect-ratio:1/1}
