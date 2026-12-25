@@ -985,3 +985,16 @@ html:has(#administrativo:not([hidden])){scrollbar-color:#9fbf1f transparent}
  html.at-top body[data-view=criativo] .wa-fab{opacity:0;visibility:hidden}
 }
 .pcta .btn{white-space:nowrap;padding-inline:var(--s2)}
+
+/* Administrativo: Na prática */
+.a-prat{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:var(--s5);align-items:start;margin-top:var(--s4)}
+.a-prat-k{margin:0 0 var(--s1);font-size:var(--t-sm);font-weight:700;letter-spacing:.04em;color:var(--teal)}
+.a-prat h3{font-size:var(--t-lg);margin:0 0 var(--s2)}
+.a-prat-t>p{margin:0 0 var(--s2);color:var(--soft2);line-height:1.55}
+.a-prat ol{margin:0;padding-left:var(--s3);display:grid;gap:var(--s2);color:var(--soft2);line-height:1.5}
+.a-prat ol b{display:block;color:var(--ink2)}
+.casc .a-prat-f{margin:0;padding:0;opacity:1!important;transform:none!important;background:transparent!important;box-shadow:none!important;border-radius:0;overflow:visible}
+.a-prat-f img{width:100%;height:auto;display:block;border-radius:var(--r-md);border:1px solid var(--line2);cursor:zoom-in;background:#fff}
+.a-prat-f figcaption{margin-top:var(--s1);font-size:14px;color:var(--soft2)}
+.a-link{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:2px}
+@media(max-width:860px){.a-prat{grid-template-columns:minmax(0,1fr);gap:var(--s3)}}
