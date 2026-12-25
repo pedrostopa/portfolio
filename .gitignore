@@ -1,2 +1,8 @@
 .wrangler
 node_modules
+# segredos: nunca publicar
+.env
+.env.*
+.dev.vars
+*.pem
+*.key

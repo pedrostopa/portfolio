@@ -39,7 +39,7 @@
     document.body.dataset.view=id;current=v;
   };
   const route=()=>{
-    const h=decodeURIComponent(location.hash.slice(1))||'inicio';
+    let h='inicio';try{h=decodeURIComponent(location.hash.slice(1))||h}catch{/* link com # inválido: abre o início */}
     const el=document.getElementById(h)||document.getElementById('inicio');
     const v=el.closest('.view');
     const prev=current&&current.id;
@@ -118,6 +118,8 @@
   }
   addEventListener('scroll',tick,{passive:true});
   addEventListener('resize',tick);
+  const atTop=()=>document.documentElement.classList.toggle('at-top',scrollY<240);
+  addEventListener('scroll',atTop,{passive:true});atTop();
 
   /* ---------- toque: puxar para atualizar, elástico, deslizar perfis ---------- */
   const ptr=$('#ptr');

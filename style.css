@@ -962,3 +962,26 @@ html:has(#administrativo:not([hidden])){scrollbar-color:#9fbf1f transparent}
 .mock.mq img{aspect-ratio:1/1;width:36%}
 .mock.mq img:nth-child(2){width:42%}
 .wk-feed.wk-sq img{aspect-ratio:1/1}
+
+/* Abertura: frase clara sobre o moletom */
+.poster .stack h2{color:#fff}
+/* Faixa de resultados abaixo da abertura */
+.nums{background:#d93009;color:#fff;padding:var(--s5) max(var(--s5),env(safe-area-inset-left,0px))}
+.nums dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4)}
+.nums dt{font:900 clamp(40px,5.4vw,76px)/.95 Archivo,sans-serif;font-stretch:120%;letter-spacing:-.03em;white-space:nowrap}
+.nums dd{margin:var(--s1) 0 0;font-size:var(--t-base);line-height:1.4;max-width:30ch}
+.nums dd b{display:block}
+#processo{background:var(--surface)}
+@media(max-width:760px){
+ .nums{padding:var(--s4) var(--s3)}
+ .nums dl{grid-template-columns:minmax(0,1fr);gap:var(--s3)}
+ .poster .stack{left:29cqw;bottom:var(--s2)}
+ .poster .stack h2{font-size:7.4cqw}
+ .nums dl>div{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--s2);align-items:center}
+ .nums dt{font-size:clamp(28px,8.6vw,40px)}
+ .nums dd{margin:0}
+ /* no celular o WhatsApp flutuante só aparece depois da abertura, para não cobrir texto */
+ .wa-fab{transition:max-width .4s cubic-bezier(.2,.8,.2,1),background .2s,opacity .25s,visibility .25s}
+ html.at-top body[data-view=criativo] .wa-fab{opacity:0;visibility:hidden}
+}
+.pcta .btn{white-space:nowrap;padding-inline:var(--s2)}

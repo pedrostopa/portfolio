@@ -6,3 +6,9 @@ node_modules
 wrangler.jsonc
 netlify.toml
 README.md
+# segredos: nunca publicar
+.env
+.env.*
+.dev.vars
+*.pem
+*.key
