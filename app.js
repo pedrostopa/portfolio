@@ -295,7 +295,7 @@
   
   /* e-mail montado aqui para robôs de spam não lerem no HTML */
   {const u='resolvestudiodesign',d=['gmail','com'].join('.'),a=u+String.fromCharCode(64)+d;
-   document.querySelectorAll('[data-mq]').forEach(l=>{l.href='mai'+'lto:'+a+'?'+l.dataset.mq.replace(/&amp;/g,'&')});
+   document.querySelectorAll('[data-mq]').forEach(l=>{l.href='mai'+'lto:'+(l.dataset.mu?l.dataset.mu+String.fromCharCode(64)+d:a)+'?'+l.dataset.mq.replace(/&amp;/g,'&')});
    document.querySelectorAll('.em-d').forEach(x=>x.textContent=String.fromCharCode(64)+d);}
   /* proteção leve das imagens: sem menu de salvar, sem arrastar */
   {const sel='img,.casc,.case-thumb,#zv,.photo,.poster';
