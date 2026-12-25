@@ -35,7 +35,7 @@
   const showView=id=>{
     const v=document.getElementById(id);
     $$('.view').forEach(x=>x.hidden=x!==v);
-    $$('.tabbar').forEach(t=>t.hidden=t.dataset.for!==id);
+    $$('.tabbar').forEach(t=>t.hidden=!t.dataset.for.split(' ').includes(id));
     document.body.dataset.view=id;current=v;
   };
   const route=()=>{
@@ -48,6 +48,7 @@
       $$('.wp-tabs a',v).forEach(a=>a.setAttribute('aria-selected',a.dataset.tab===el.id));
     }
     showView(v.id);
+    if(v.id==='experiencia'&&prev==='administrativo')slideIn=slideIn||'in-r';if(prev==='experiencia'&&v.id==='administrativo')slideIn=slideIn||'in-l';
     if(!reduce&&prev&&prev!==v.id){
       const SUB=['design','video','social'];
       const cls=slideIn||(SUB.includes(v.id)?(SUB.includes(prev)?(SUB.indexOf(v.id)>SUB.indexOf(prev)?'in-r':'in-l'):'in-r'):SUB.includes(prev)?'in-l':v.id==='inicio'?(prev==='administrativo'?'in-r':'in-l'):v.id==='administrativo'?'in-r':'in-l');
@@ -56,7 +57,7 @@
     }
     slideIn='';
     fitBig();
-    if(el.dataset.panel&&prev===v.id){const t=$('.wp-tabs',v);if(t&&t.getBoundingClientRect().top<0)t.scrollIntoView({block:'start'})}
+    if(el.dataset.panel&&prev===v.id){const t=$('.wp-tabs',v);if(!t)scrollTo(0,0);else if(t.getBoundingClientRect().top<0)t.scrollIntoView({block:'start'})}
     else if(el===v||el.dataset.panel)scrollTo(0,0);else el.scrollIntoView();
     revealCasc(v);
     tick();
@@ -292,7 +293,7 @@
   
   /* mensagem pronta do WhatsApp flutuante segue o perfil aberto */
   {const g=document.getElementById('waFabGo'),A='https://wa.me/5582987286934?text=Ol%C3%A1%2C%20Pedro%21%20Vi%20seu%20portf%C3%B3lio%20administrativo%20e%20gostaria%20de%20conversar%20sobre%20uma%20oportunidade.',C='https://wa.me/5582987286934?text=Ol%C3%A1%2C%20Pedro%21%20Vi%20seu%20portf%C3%B3lio%20criativo%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto%20de%20design%2C%20v%C3%ADdeo%20ou%20social%20media.';
-   const upd=()=>{const v=document.body.dataset.view||'';g.href=v==='administrativo'?A:C};
+   const upd=()=>{const v=document.body.dataset.view||'';g.href=(v==='administrativo'||v==='experiencia')?A:C};
    addEventListener('hashchange',()=>setTimeout(upd,50));g.addEventListener('pointerdown',upd);upd();}
   
   /* e-mail montado aqui para robôs de spam não lerem no HTML */
@@ -312,6 +313,9 @@
     const done=()=>f.classList.remove('sk');img.addEventListener('load',done,{once:true});img.addEventListener('error',done,{once:true})});
   /* tooltip nos botões que só têm ícone (computador) */
   document.querySelectorAll('.hs-prev,.hs-next,.zv-prev,.zv-next,.zv-x,.pv-x,#zv [data-z]').forEach(b=>{const t=b.getAttribute('title')||b.getAttribute('aria-label');if(!t)return;b.dataset.tip=t;b.removeAttribute('title')});
+  /* experiências: o cartão inteiro abre a página da experiência; menu marca a atual */
+  document.querySelectorAll('.exp .xp-card').forEach(c=>{const l=c.querySelector('.xp-more');if(!l)return;c.addEventListener('click',e=>{if(e.target.closest('a'))return;location.hash=l.getAttribute('href')})});
+  {const mark=()=>{const h=location.hash.slice(1);document.querySelectorAll('#experiencia [data-xp]').forEach(a=>a.toggleAttribute('aria-current',a.dataset.xp===h))};addEventListener('hashchange',mark);mark();}
   /* proteção leve das imagens: sem menu de salvar, sem arrastar */
   {const sel='img,.casc,.case-thumb,#zv,.photo,.poster';
    document.addEventListener('contextmenu',e=>{if(e.target.closest(sel))e.preventDefault()});
