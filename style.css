@@ -1003,3 +1003,25 @@ html:has(#administrativo:not([hidden])){scrollbar-color:#9fbf1f transparent}
 .a-pages img{border:1px solid var(--line2);border-radius:6px;background:#fff}
 .a-prat-c{margin-top:var(--s1);font-size:14px;color:var(--soft2)}
 @media(max-width:860px){.a-pages{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.a-g{margin-top:var(--s3)}.a-g-h{margin:0 0 var(--s1);font-weight:700;font-size:var(--t-sm);letter-spacing:.04em;text-transform:uppercase;color:var(--ink2)}
+.a-g ul{margin:0;padding-left:var(--s3);display:grid;gap:6px;color:var(--soft2);line-height:1.5}
+
+/* Copiar e-mail */
+.copy-em{display:inline-flex;align-items:center;gap:8px;min-height:48px;margin-top:var(--s1);padding:0 18px;border-radius:999px;border:1.5px solid currentColor;background:transparent;color:inherit;font:700 15px "DM Sans",sans-serif;cursor:pointer;opacity:.9}
+.copy-em svg{width:18px;height:18px}.copy-em:hover{opacity:1}.copy-em:focus-visible{outline:3px solid var(--red-t,#a82405);outline-offset:3px}
+/* Skeleton loader */
+.sk{background:linear-gradient(100deg,light-dark(#e3e7ec,#24262b) 30%,light-dark(#f1f3f6,#30333a) 50%,light-dark(#e3e7ec,#24262b) 70%) 0 0/300% 100%!important;animation:skel 1.3s linear infinite}
+.sk img{opacity:0}
+.casc figure img,.yt-s img{transition:opacity .35s ease}
+@keyframes skel{from{background-position:100% 0}to{background-position:0 0}}
+@media(prefers-reduced-motion:reduce){.sk{animation:none}}
+/* Tooltip */
+@media(hover:hover){
+[data-tip]{position:relative}
+.zv-nav[data-tip],.zv-x[data-tip],.pv-x[data-tip]{position:absolute}
+[data-tip]::after{content:attr(data-tip);position:absolute;left:50%;top:calc(100% + 8px);transform:translate(-50%,-4px);white-space:nowrap;padding:6px 10px;border-radius:8px;background:#1c1c1e;color:#fff;font:600 12.5px/1.2 "DM Sans",sans-serif;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s;z-index:20}
+[data-tip]:hover::after,[data-tip]:focus-visible::after{opacity:1;transform:translate(-50%,0)}
+.zv-nav[data-tip]::after{top:auto;bottom:calc(100% + 8px)}
+.zv-x[data-tip]::after,.pv-x[data-tip]::after{left:auto;right:0;transform:translateY(-4px)}
+.zv-x[data-tip]:hover::after,.pv-x[data-tip]:hover::after{transform:none}
+}

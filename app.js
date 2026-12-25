@@ -299,6 +299,19 @@
   {const u='resolvestudiodesign',d=['gmail','com'].join('.'),a=u+String.fromCharCode(64)+d;
    document.querySelectorAll('[data-mq]').forEach(l=>{l.href='mai'+'lto:'+(l.dataset.mu?l.dataset.mu+String.fromCharCode(64)+d:a)+'?'+l.dataset.mq.replace(/&amp;/g,'&')});
    document.querySelectorAll('.em-d').forEach(x=>x.textContent=String.fromCharCode(64)+d);}
+  /* botão "Copiar e-mail" ao lado de cada botão do Gmail */
+  {const d=['gmail','com'].join('.');
+   document.querySelectorAll('a.mail-btn[data-mq]').forEach(l=>{const addr=(l.dataset.mu||'resolvestudiodesign')+String.fromCharCode(64)+d;
+    const b=document.createElement('button');b.type='button';b.className='copy-em';b.setAttribute('aria-label','Copiar e-mail');
+    b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Copiar e-mail</span>';
+    b.addEventListener('click',async()=>{let ok=false;try{await navigator.clipboard.writeText(addr);ok=true}catch(_){const ta=document.createElement('textarea');ta.value=addr;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();try{ok=document.execCommand('copy')}catch(_){}ta.remove()}
+     toast(ok?'E-mail copiado: '+addr:'Não deu para copiar. O e-mail é '+addr)});
+    l.insertAdjacentElement('afterend',b)});}
+  /* skeleton: bloco cinza com brilho enquanto a imagem carrega */
+  document.querySelectorAll('.casc figure img,.yt-s img').forEach(img=>{if(img.complete&&img.naturalWidth)return;const f=img.closest('figure,.yt-s');f.classList.add('sk');
+    const done=()=>f.classList.remove('sk');img.addEventListener('load',done,{once:true});img.addEventListener('error',done,{once:true})});
+  /* tooltip nos botões que só têm ícone (computador) */
+  document.querySelectorAll('.hs-prev,.hs-next,.zv-prev,.zv-next,.zv-x,.pv-x,#zv [data-z]').forEach(b=>{const t=b.getAttribute('title')||b.getAttribute('aria-label');if(!t)return;b.dataset.tip=t;b.removeAttribute('title')});
   /* proteção leve das imagens: sem menu de salvar, sem arrastar */
   {const sel='img,.casc,.case-thumb,#zv,.photo,.poster';
    document.addEventListener('contextmenu',e=>{if(e.target.closest(sel))e.preventDefault()});
