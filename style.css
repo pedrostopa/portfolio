@@ -1086,3 +1086,19 @@ html:has(:is(#administrativo,#experiencia):not([hidden])){scrollbar-color:#9fbf1
 .xp-co a{display:inline-flex;min-height:44px;align-items:center;margin-top:var(--s2);font-weight:700;color:inherit;text-decoration:underline;text-decoration-color:var(--sun);text-decoration-thickness:3px;text-underline-offset:5px}
 .xp-nav{display:flex;justify-content:space-between;gap:var(--s2);flex-wrap:wrap;margin-top:var(--s6)}
 @media(max-width:860px){.xp-p{padding-top:calc(var(--s6) + 24px)}.xp-fig{padding:var(--s2);overflow-x:auto}.xp-fig .xp-svg:not(.xp-sq){min-width:640px}}
+
+/* Sistemas da Embalar */
+.xp-sys-in{color:var(--soft2);max-width:62ch;margin:0 0 var(--s3)}
+.xp-sys{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:var(--s4);align-items:center;margin:0 0 var(--s5)}
+.xp-sys+.xp-sys{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}.xp-sys+.xp-sys .xp-sys-g{order:2}
+.xp-br{border:1px solid var(--line2);border-radius:16px;overflow:hidden;background:#f3f4f6 !important;box-shadow:0 24px 60px -30px rgba(0,0,0,.45)}
+.xp-dots{display:flex;gap:6px;padding:10px 12px;background:light-dark(#e9ebee,#262626)}
+.xp-dots i{width:10px;height:10px;border-radius:50%;background:light-dark(#c9cdd2,#555)}
+.xp-dots i:first-child{background:var(--sun)}
+.xp-sys-k{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--soft2);margin:0}
+.xp-sys-t h3{font-size:var(--t-lg);margin:var(--s1) 0}
+.xp-sys-t p{color:var(--soft2);line-height:1.55}
+.xp-sys-t ul{margin:var(--s2) 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.xp-sys-t li{position:relative;padding-left:22px;line-height:1.5}
+.xp-sys-t li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;border-radius:3px;background:var(--sun)}
+@media(max-width:860px){.xp-sys,.xp-sys+.xp-sys{grid-template-columns:1fr;gap:var(--s2)}.xp-sys+.xp-sys .xp-sys-g{order:0}}
