@@ -1102,3 +1102,4 @@ html:has(:is(#administrativo,#experiencia):not([hidden])){scrollbar-color:#9fbf1
 .xp-sys-t li{position:relative;padding-left:22px;line-height:1.5}
 .xp-sys-t li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;border-radius:3px;background:var(--sun)}
 @media(max-width:860px){.xp-sys,.xp-sys+.xp-sys{grid-template-columns:1fr;gap:var(--s2)}.xp-sys+.xp-sys .xp-sys-g{order:0}}
+.xp-rel{margin-bottom:var(--s5)}.xp-rel>.a-prat:first-child{margin-top:0}
