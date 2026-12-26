@@ -316,6 +316,23 @@
   /* experiências: o cartão inteiro abre a página da experiência; menu marca a atual */
   document.querySelectorAll('.exp .xp-card').forEach(c=>{const l=c.querySelector('.xp-more');if(!l)return;c.addEventListener('click',e=>{if(e.target.closest('a'))return;location.hash=l.getAttribute('href')})});
   {const mark=()=>{const h=location.hash.slice(1);document.querySelectorAll('#experiencia [data-xp]').forEach(a=>a.toggleAttribute('aria-current',a.dataset.xp===h))};addEventListener('hashchange',mark);mark();}
+  /* TCC: gráficos interativos (marcadores, categorias e abas) */
+  document.querySelectorAll('.tx').forEach(t=>{
+    const own=e=>e.closest('.tx')===t;
+    const bs=[...t.querySelectorAll('[data-k]')].filter(own),ds=[...t.querySelectorAll('[data-d]')].filter(own);
+    const sel=k=>{t.dataset.cur=k;bs.forEach(b=>{const on=b.dataset.k===k;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});ds.forEach(d=>d.hidden=d.dataset.d!==k)};
+    bs.forEach(b=>{if(b.tagName!=='BUTTON'){b.setAttribute('tabindex','0');b.setAttribute('role','button')}
+      b.addEventListener('click',()=>sel(b.dataset.k));
+      b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();sel(b.dataset.k)}})});
+    const go=[...t.querySelectorAll('.tc-go')].find(own);
+    if(go&&t.dataset.seq){const q=t.dataset.seq.split(' ');go.addEventListener('click',()=>sel(q[(q.indexOf(t.dataset.cur)+1)%q.length]))}
+    sel(t.dataset.first||bs[0]?.dataset.k);
+  });
+  document.querySelectorAll('.tv').forEach(v=>{
+    const bs=v.querySelectorAll('[data-tv]'),ps=v.querySelectorAll('[data-tp]');
+    const sel=k=>{bs.forEach(b=>b.setAttribute('aria-selected',b.dataset.tv===k));ps.forEach(p=>p.hidden=p.dataset.tp!==k)};
+    bs.forEach(b=>b.addEventListener('click',()=>sel(b.dataset.tv)));sel(bs[0].dataset.tv);
+  });
   /* proteção leve das imagens: sem menu de salvar, sem arrastar */
   {const sel='img,.casc,.case-thumb,#zv,.photo,.poster';
    document.addEventListener('contextmenu',e=>{if(e.target.closest(sel))e.preventDefault()});
