@@ -1220,3 +1220,22 @@ html:has(:is(#administrativo,#experiencia):not([hidden])){scrollbar-color:#9fbf1
 .tc-cb,.tc-sw button{font-size:15px}
 .tc-c .tc-cb{font-size:14px;overflow-wrap:anywhere;hyphens:auto}
 @media(max-width:860px){.tc-sw button{padding:0 var(--s2);white-space:nowrap;font-size:14px}.xp-fig .xp-svg.tc-swim{min-width:1380px}.xp-fig .xp-svg.tc-fish{min-width:760px}.xp-fig .xp-svg.tc-sm{min-width:820px}.tc-c{padding:8px;min-height:0}.tc-c .tc-cb{font-size:13px;padding:8px 10px}.tc-mx{gap:6px}}
+
+/* TCE-AL: trabalho da UFAL sobre o RH */
+.xp-svg .rh-pyg polygon{fill:light-dark(#ececec,#262626);stroke:light-dark(#fff,#141414);stroke-width:4;transition:fill .2s}
+.xp-svg .rh-pyg.on polygon{fill:var(--sun)}
+.xp-svg .rh-pyg .rh-pt{font-size:20px;font-weight:800;fill:var(--ink2)}
+.xp-svg .rh-pyg.on .rh-pt{fill:#111}
+.xp-svg .rh-pyg:focus-visible polygon{stroke:#2a7fff}
+.xp-fig .xp-svg.rh-org{min-width:600px}
+.rh-two{align-items:stretch}.rh-two>.xp-fig{margin-top:var(--s5)}
+.rh-prop{display:grid;grid-template-columns:1fr 1.2fr 1.2fr;gap:var(--s2)}
+.rh-pc{padding:var(--s3);border-radius:16px;background:light-dark(#f4f4f4,#1d1d1d)}
+.rh-pc p,.rh-pc li{color:var(--soft2);line-height:1.5}
+.rh-pc ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.rh-flow{background:var(--sun)}.rh-flow .tc-dk{color:#111}
+.rh-flow ol{margin:0;padding:0;list-style:none;display:grid;gap:10px;counter-reset:r}
+.rh-flow li{counter-increment:r;display:grid;grid-template-columns:32px 1fr;column-gap:10px;color:#111}
+.rh-flow li::before{content:counter(r);grid-row:span 2;width:32px;height:32px;border-radius:50%;background:#111;color:var(--sun);display:grid;place-items:center;font-weight:800}
+.rh-flow b{color:#111}.rh-flow span{font-size:14px;color:#333}
+@media(max-width:860px){.rh-prop{grid-template-columns:1fr}}
