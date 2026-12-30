@@ -1252,3 +1252,43 @@ html:has(:is(#administrativo,#experiencia):not([hidden])){scrollbar-color:#9fbf1
 .fl .fl-yes{font-size:13px;font-weight:800;color:#111}
 @media(max-width:860px){.fl{flex-direction:column;gap:26px}.fl li{max-width:none}.fl li:not(:last-child)::after{content:"↓";right:auto;left:24px;top:auto;bottom:-24px;transform:none}}
 @media(max-width:860px){.fl li{min-height:0;padding:10px 14px}.fl .fl-t{align-self:flex-start;padding:10px 22px}}
+
+/* Abertura do administrativo (30/12): pessoa na frente da palavra gigante, moldura fina */
+.ah{background:#0c0c0c;color:#fff;padding:12px clamp(12px,2vw,28px) clamp(12px,2vw,28px)}
+.ah :focus-visible{outline-color:var(--sun)}
+.ah-frame{position:relative;container-type:size;height:max(560px,calc(100svh - 72px - 12px - clamp(12px,2vw,28px)));border:1px solid rgba(255,255,255,.16);border-radius:24px;overflow:hidden;background:radial-gradient(ellipse at 45% 40%,#3d3d3d 0%,#262626 45%,#141414 100%)}
+.ah-stage{position:absolute;inset:0;pointer-events:none}
+.ah-bg,.ah-cut{position:absolute;bottom:0;left:50%;height:100%;width:auto;transform:translateX(-49%);max-width:none}
+.ah-bg{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 22%,#000 58%,transparent 94%);mask-image:linear-gradient(to right,transparent 0,#000 22%,#000 58%,transparent 94%);opacity:.8}
+.ah-cut{z-index:2;filter:drop-shadow(0 20px 40px rgba(0,0,0,.35));-webkit-mask-image:linear-gradient(to right,#000 74%,transparent 98%);mask-image:linear-gradient(to right,#000 74%,transparent 98%)}
+.ah-big{position:absolute;z-index:1;left:0;right:0;top:27cqh;text-align:center;font:900 min(17cqw,33cqh)/.8 Archivo,sans-serif;font-stretch:112%;letter-spacing:-.01em;color:var(--sun);opacity:.94;white-space:nowrap}
+.ah-tags{position:absolute;z-index:3;top:20px;left:50%;transform:translateX(-50%);display:flex;gap:0;margin:0;padding:10px 22px;list-style:none;border:1px solid rgba(198,244,50,.45);border-radius:999px;background:rgba(12,12,12,.45);backdrop-filter:blur(6px);white-space:nowrap}
+.ah-tags li{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#e9e9e9}
+.ah-tags li+li::before{content:"•";margin:0 14px;color:var(--sun)}
+.ah-name{position:absolute;z-index:3;left:clamp(20px,4cqw,56px);top:15cqh}
+.ah-name h1{margin:0;font:900 clamp(28px,3.4cqw,52px)/1 Archivo,sans-serif;font-stretch:112%;text-transform:uppercase;color:var(--sun)}
+.ah-name p{margin:6px 0 0;font-size:clamp(15px,1.4cqw,20px);color:#e6e6e6}
+.ah-quote{position:absolute;z-index:3;right:clamp(20px,4cqw,56px);top:16cqh;margin:0;text-align:right;font-size:clamp(15px,1.3cqw,19px);line-height:1.5;color:#f0f0f0}
+.ah-btns{position:absolute;z-index:3;left:clamp(20px,4cqw,56px);bottom:calc(clamp(20px,3cqh,40px) + 5.6em);margin:0}
+.ah-role{position:absolute;z-index:3;right:clamp(20px,4cqw,56px);bottom:calc(clamp(20px,3cqh,40px) + 4.2em);margin:0;text-align:right;font:900 clamp(24px,3.1cqw,48px)/.95 Archivo,sans-serif;font-stretch:112%;text-transform:uppercase;color:var(--sun);text-shadow:0 4px 30px rgba(0,0,0,.5)}
+.ah-txt{position:absolute;z-index:3;left:clamp(20px,4cqw,56px);right:clamp(20px,4cqw,56px);bottom:clamp(20px,3cqh,40px);margin:0;max-width:none;font-size:clamp(14px,1.2cqw,17px);line-height:1.55;color:#e6e6e6;text-shadow:0 2px 12px rgba(0,0,0,.7)}
+.ah-txt::before{content:"";display:block;height:1px;margin-bottom:14px;background:rgba(255,255,255,.16)}
+@media(max-width:1100px) and (min-width:861px){.ah-tags li:nth-child(5),.ah-tags li:nth-child(5)::before{display:none}}
+@media(max-width:860px),(max-aspect-ratio:5/4){
+ .ah{padding:10px}
+ .ah-frame{height:auto;container-type:inline-size;display:flex;flex-direction:column;padding-bottom:24px}
+ .ah-tags{position:relative;top:auto;left:auto;transform:none;order:0;margin:14px 14px 0;overflow-x:auto;scrollbar-width:none;padding:8px 16px;align-self:stretch}
+ .ah-tags li{font-size:11px;flex-shrink:0}
+ .ah-stage{position:relative;order:1;height:min(80svh,142cqw);margin-top:-6px}
+ .ah-bg,.ah-cut{transform:translateX(-47%)}
+ .ah-bg{-webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent 100%);mask-image:linear-gradient(to bottom,#000 70%,transparent 100%)}
+ .ah-cut{-webkit-mask-image:linear-gradient(to bottom,#000 80%,transparent 100%);mask-image:linear-gradient(to bottom,#000 80%,transparent 100%)}
+ .ah-big{top:31%;font-size:19cqw}
+ .ah-name,.ah-quote,.ah-btns,.ah-role,.ah-txt{position:relative;left:auto;right:auto;top:auto;bottom:auto;margin:0 20px;text-align:left}
+ .ah-name{order:2;margin-top:-28px}
+ .ah-name h1{font-size:clamp(30px,10cqw,44px)}
+ .ah-role{order:3;margin-top:10px;font-size:clamp(22px,7cqw,32px)}
+ .ah-quote{order:4;margin-top:16px}
+ .ah-txt{order:5;margin-top:16px;text-shadow:none}
+ .ah-btns{order:6;margin-top:20px}
+}
