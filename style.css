@@ -1239,3 +1239,16 @@ html:has(:is(#administrativo,#experiencia):not([hidden])){scrollbar-color:#9fbf1
 .rh-flow li::before{content:counter(r);grid-row:span 2;width:32px;height:32px;border-radius:50%;background:#111;color:var(--sun);display:grid;place-items:center;font-weight:800}
 .rh-flow b{color:#111}.rh-flow span{font-size:14px;color:#333}
 @media(max-width:860px){.rh-prop{grid-template-columns:1fr}}
+/* TCE-AL: fluxogramas do relatório */
+.rh-pan{margin-top:var(--s4)}
+.rh-sw{flex-wrap:wrap;border-radius:24px}
+.fl{list-style:none;margin:var(--s2) 0 0;padding:0;display:flex;flex-wrap:wrap;gap:28px 34px;align-items:stretch}
+.fl li{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:72px;padding:12px 16px;border-radius:12px;font-size:15px;font-weight:600;line-height:1.35;color:var(--ink2);background:light-dark(#fff,#2a2a2a);border:1.5px solid light-dark(#cfcfcf,#444);max-width:220px;animation:tcf .3s ease both}
+.fl li:not(:last-child)::after{content:"→";position:absolute;right:-27px;top:50%;transform:translateY(-50%);color:var(--soft2);font-weight:800}
+.fl .fl-t{border-radius:999px;background:light-dark(#111,#f2f2f2);color:light-dark(#fff,#111);border:0;min-width:84px;align-items:center}
+.fl .fl-d{background:var(--sun);border-color:var(--sun);color:#111;max-width:260px}
+.fl .fl-d b{font-weight:800}
+.fl .fl-no{margin-top:6px;font-size:13px;font-weight:600;color:#3a3a3a}
+.fl .fl-yes{font-size:13px;font-weight:800;color:#111}
+@media(max-width:860px){.fl{flex-direction:column;gap:26px}.fl li{max-width:none}.fl li:not(:last-child)::after{content:"↓";right:auto;left:24px;top:auto;bottom:-24px;transform:none}}
+@media(max-width:860px){.fl li{min-height:0;padding:10px 14px}.fl .fl-t{align-self:flex-start;padding:10px 22px}}
